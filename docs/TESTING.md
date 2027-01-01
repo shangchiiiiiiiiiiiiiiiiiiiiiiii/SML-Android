@@ -1,26 +1,16 @@
-# SML Testing Plan and Status
+# SML Testing Notes
 
-## Source-level scope in v0.2.0
-- [x] UI and navigation source implemented.
-- [x] Nearby Connections advertising/discovery callbacks implemented.
-- [x] Connection approval and authentication digits implemented.
-- [x] File picker and multiple selection implemented.
-- [x] File metadata and SHA-256 verification implemented.
-- [x] Downloads saving implemented for API 26+ paths.\n- [x] Connected-device foreground service added for active sessions.
+## 0.2.1 build fixes
+- `Payload.asBytes()` is nullable; ignore an absent byte array safely.
+- `Payload.asFile()` and its `asUri()` are nullable; validate both before opening the received stream.
 
-## Not yet validated
-No CI build or physical-device test has been run against this v0.2.0 package at the time of packaging.
+## Required physical-device tests
+- Android 8/API 26 installation and launch.
+- Android 12+ runtime permission flow.
+- Two-device discovery, authentication, accept/reject, and disconnect.
+- Single and multiple file transfers in both directions.
+- SHA-256 verification and Downloads save.
+- Screen-off/background transfer on supported OEM configurations.
+- Interrupted transfer and cleanup behavior.
 
-## Physical test procedure
-Use two Android phones with Google Play services:
-1. Install the same APK on both.
-2. Receiver: Receive files → Make discoverable.
-3. Sender: Send files → Choose files → Scan for devices.
-4. Select the receiver.
-5. Compare authentication digits on both devices and accept on both.
-6. Send one small image first.
-7. Verify receiver's file name, size, SHA-256 integrity prompt and saved file.
-8. Repeat with multiple files and a larger video.
-9. Test disconnect, denied permission, receiver decline, and app backgrounding separately.
-
-Record device model, Android version, Google Play services version, file type/size, outcome, and logs for each test.
+A successful compile is not proof of successful device-to-device operation. Record each physical-device result separately.

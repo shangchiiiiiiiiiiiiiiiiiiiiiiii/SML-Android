@@ -346,7 +346,8 @@ class MainActivity : Activity() {
             when (payload.type) {
                 Payload.Type.BYTES -> {
                     try {
-                        val data = JSONObject(String(payload.asBytes(), Charsets.UTF_8))
+                        val bytes = payload.asBytes() ?: return
+                        val data = JSONObject(String(bytes, Charsets.UTF_8))
                         if (data.optString("kind") == "sml-file-meta") {
                             val id = data.getLong("payloadId")
                             incomingMetadata[id] = data
@@ -514,7 +515,10 @@ class MainActivity : Activity() {
         val name = safeName(meta.optString("name", "SML-$payloadId.bin"))
         Thread({
             try {
-                val sourceUri = filePayload.asFile().asUri()
+                val receivedFile = filePayload.asFile()
+                    ?: throw IllegalStateException("Received file payload is unavailable.")
+                val sourceUri = receivedFile.asUri()
+                    ?: throw IllegalStateException("Received file URI is unavailable.")
                 val temp = File(cacheDir, "verify_$payloadId")
                 contentResolver.openInputStream(sourceUri)?.use { input ->
                     FileOutputStream(temp).use { output -> input.copyTo(output) }
