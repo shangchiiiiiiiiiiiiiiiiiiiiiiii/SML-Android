@@ -1,33 +1,23 @@
-# SML implementation roadmap
+# SML Implementation Roadmap
 
-## Stage 0 — Build foundation (current)
-- [x] Android project structure
-- [x] Minimum SDK 26
-- [x] Basic home screen and About screen
-- [x] GitHub Actions cloud APK build
-- [ ] Confirm first successful GitHub Actions build
+## v0.2.0 — Functional Beta source
+- [x] Native UI redesign
+- [x] Nearby Connections advertising and discovery
+- [x] User-approved authenticated connections
+- [x] Multi-file selection and sequential transfer
+- [x] Progress percentage
+- [x] Filename metadata
+- [x] SHA-256 integrity check
+- [x] Save to Downloads/SML
+- [x] Local transfer history and About page
 
-## Stage 1 — Nearby Connections
-- [ ] Runtime permission coordinator for API 26–35
-- [ ] Advertising and discovery
-- [ ] Two-sided connection approval and authentication token display
-- [ ] File picker using Storage Access Framework
-- [ ] File payload send/receive and safe destination handling
-- [ ] Progress, cancellation, failure and retry
-
-## Stage 2 — Wi-Fi Direct fallback
-- [ ] P2P discovery and group negotiation
-- [ ] Authenticated TLS handshake and peer identity verification
-- [ ] Chunked file transfer and integrity verification
-- [ ] Fallback selection and connection cleanup
-
-## Stage 3 — Background transfer and hardening
-- [ ] Foreground service with correct service type per target SDK
-- [ ] Notification actions and screen-off tests
-- [ ] Temporary-file handling and atomic finalization
-- [ ] SHA-256 verification, path traversal protection, duplicate-name policy
-- [ ] Room transfer history
-- [ ] Device testing including Android 8, Android 12+, and current Android
-
-## Release gate
-Do not call the app release-ready until both transfer engines, screen-off behavior, permission flows, security checks, and physical-device tests have passed. Debug APKs are for testing only.
+## Remaining before v1.0
+- [x] Connected-device foreground service while a peer connection is active\n- [ ] Verify reliable long-running/background transfers on real devices
+- [ ] Resume/retry strategy for interrupted transfers
+- [ ] Dedicated Wi-Fi Direct fallback, if device/API testing justifies it
+- [ ] Transfer speed and total queue progress UI
+- [ ] Persistent transfer history database
+- [ ] Full Android 8–16+ device/API test matrix
+- [ ] OEM battery-management and screen-off testing
+- [ ] Release signing, reproducible release build, SBOM and dependency review
+- [ ] Accessibility review and localization
